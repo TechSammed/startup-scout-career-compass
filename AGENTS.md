@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Sbox frontend rules
+- All backend calls go through src/lib/api.ts (VITE_API_BASE_URL); responses are normalized for display only and match order is never changed — the backend is the source of truth.
+- Profile, pipeline, calendar and activity live in src/lib/store.ts (localStorage) because the backend doesn't persist them yet; replace setters with API calls when it does.
+- Attachments stay in browser memory (src/lib/documents.ts) and follow src/lib/attachments.ts limits, mirroring backend rules.
+- Backend data is fetched client-side with React Query, since the FastAPI host may not be reachable from SSR.
